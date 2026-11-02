@@ -29,14 +29,21 @@ describe('CV live receiver', () => {
     expect(r.consume(snapshot(100, 5)).missingFrames).toBe(100);
     const result = r.consume(snapshot(106, 5));
     expect(result.missingFrames).toBe(101);
-    r.advance(0);
-    expect(r.advance(1500).workloads![0]!.distanceM).toBeCloseTo(4);
+    expect(r.advance(0).gapBefore![0]).toBe(1);
+    const played = r.advance(1500);
+    expect(played.workloads![0]!.distanceM).toBeCloseTo(4);
+    expect(Array.from(played.gapBefore!)).toEqual([0, 0, 0, 0, 1, 0, 0, 0, 0]);
   });
-  it('keeps only a bounded pitch window while accumulating observed workload', () => {
+  it('sends only newly played frames (the viewer keeps history) while accumulating observed workload', () => {
     const r = new CvReceiver(id);
     r.consume(snapshot(0, 90)); const result = r.consume(snapshot(90, 90));
-    r.advance(0); const played = r.advance(18000);
-    expect(played.data!.frameCount).toBe(90);
+    expect(r.advance(0).data!.frameCount).toBe(1);
+    const played = r.advance(18000);
+    expect(played.data!.frameCount).toBe(179);
+    expect(played.data!.frameNum[0]).toBe(1);
+    expect(played.data!.frameNum.at(-1)).toBe(179);
+    expect(played.gapBefore!.length).toBe(179);
+    expect(r.advance(18000).data).toBeUndefined();
     expect(result.processedFrames).toBe(180);
     expect(played.workloads![0]!.distanceM).toBeCloseTo(89.5);
   });

@@ -37,3 +37,10 @@ input[type="color"]::-webkit-color-swatch { border: 2px solid #56616a; border-ra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+/* Live API seek bar: the filled track is drawn behind a transparent native range input. */
+.live-seek::-webkit-slider-runnable-track { height: 2rem; background: transparent; }
+.live-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: calc(1rem - 8px); border-radius: 9999px; background: #c8f45a; box-shadow: 0 0 0 4px rgba(200, 244, 90, 0.2); }
+.live-seek::-moz-range-track { height: 2rem; background: transparent; }
+.live-seek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 9999px; background: #c8f45a; }
+.live-seek:focus-visible { outline: 2px solid #c8f45a; outline-offset: 2px; border-radius: 8px; }

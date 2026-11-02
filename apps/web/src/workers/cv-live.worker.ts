@@ -5,7 +5,6 @@ export type CvWorkerMessage = { type: 'update'; update: CvViewUpdate; state: str
   | { type: 'status'; state: string; message: string } | { type: 'error'; message: string };
 const send = (message: CvWorkerMessage) => self.postMessage(message);
 let started = false;
-let paused = false;
 const friendly: Record<number, string> = {
   401: 'API key rejected. Paste the key value without the Bearer prefix.',
   403: 'This frontend origin is not allowed by the API. Ask the owner to configure its exact origin.',
@@ -25,10 +24,11 @@ async function readSnapshot(response: Response): Promise<unknown> {
     return JSON.parse(text + decoder.decode());
   } finally { void reader.cancel().catch(() => undefined); }
 }
-self.onmessage = (event: MessageEvent<{ sessionId: string; key: string; intervalMs: number } | { type: 'pause'; paused: boolean }>) => {
-  if ('type' in event.data && event.data.type === 'pause') { paused = event.data.paused; return; }
+// The live edge always advances at source speed. Viewer pause/seek happens on the received history in the
+// page, so pausing never fills this queue or stops reception.
+self.onmessage = (event: MessageEvent<{ sessionId: string; key: string; intervalMs: number }>) => {
   if (started) return; started = true;
-  if ('sessionId' in event.data) void poll(event.data).catch(() => send({ type: 'error', message: 'Live receiver failed. Reconnect to try again.' }));
+  void poll(event.data).catch(() => send({ type: 'error', message: 'Live receiver failed. Reconnect to try again.' }));
 };
 async function poll({ sessionId, key, intervalMs }: { sessionId: string; key: string; intervalMs: number }) {
   const url = cvReadUrl(sessionId);
@@ -36,13 +36,12 @@ async function poll({ sessionId, key, intervalMs }: { sessionId: string; key: st
     send({ type: 'error', message: 'Enter a valid API key (without Bearer) and polling interval.' }); return;
   }
   const receiver = new CvReceiver(sessionId); let failures = 0;
-  const playbackState = (update: CvViewUpdate) => paused ? 'Paused' : update.bufferedFrames ? 'Playing buffered frames' : 'Waiting for next batch';
+  const playbackState = (update: CvViewUpdate) => update.bufferedFrames ? 'Playing buffered frames' : 'Waiting for next batch';
   let playbackNow = 0; let lastTick = performance.now();
   const timer = setInterval(() => {
     const now = performance.now();
-    if (!paused) playbackNow += Math.min(100, now - lastTick);
+    playbackNow += Math.min(100, now - lastTick);
     lastTick = now;
-    if (paused) return;
     const update = receiver.advance(playbackNow);
     if (update.data) send({ type: 'update', update, state: playbackState(update) });
   }, 16);

@@ -135,7 +135,8 @@ test('plays a 300-frame batch over ten seconds, pauses, waits, and resumes with 
   await page.getByRole('button', { name: 'Resume playback', exact: true }).click();
   await expect(status).toContainText('300 frames played', { timeout: 15000 });
   await expect(status).toContainText('Waiting for next batch');
-  await expect(sourceFrame).toContainText('#299');
+  // The viewer resumes from the paused moment (behind live) and catches up when the live edge waits.
+  await expect(sourceFrame).toContainText('#299', { timeout: 15000 });
   await page.waitForTimeout(300);
   await expect(sourceFrame).toContainText('#299');
   nextBatch = true;
@@ -146,4 +147,68 @@ test('plays a 300-frame batch over ten seconds, pauses, waits, and resumes with 
   expect(errors).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath('buffered-playback.png'), fullPage: true });
   await page.getByRole('button', { name: 'Stop receiving' }).click();
+});
+
+test('seeks back to any second of the received live history like a video, then returns to live', async ({ page, context }, testInfo) => {
+  const errors: string[] = []; page.on('pageerror', (error) => errors.push(error.message));
+  let nextBatch = false;
+  await context.route(base + '/**', (route) => {
+    const input = nextBatch ? snapshot(240, 90, 330) : snapshot(0, 300);
+    input.frames = input.frames.map((f) => ({ ...f, videoTimeMs: f.frameNum * 1000 / 30,
+      periodGameClockTime: f.frameNum / 30, homePlayers: [{ ...f.homePlayers[0]!, x: f.frameNum / 10 }] }));
+    return route.fulfill({ status: 200, contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:5173' }, body: JSON.stringify(input) });
+  });
+  await page.goto('/'); await page.getByRole('button', { name: 'Live API', exact: true }).click();
+  await page.getByLabel('Session ID', { exact: true }).fill(id);
+  await page.getByLabel('API key (without Bearer)').fill(key);
+  await page.getByLabel('GET interval').selectOption('250');
+  await page.getByRole('button', { name: 'Connect live API' }).click();
+  const sourceFrame = page.getByTestId('live-playback-frame');
+  const seekTime = page.getByTestId('live-seek-time');
+  const slider = page.getByRole('slider', { name: 'Seek through live history' });
+  const distance = page.getByRole('table', { name: /Live workload and output indicators/ }).locator('tbody tr').first().locator('td').nth(2);
+  await expect(sourceFrame).toContainText('#299', { timeout: 15000 });
+  await expect(page.getByRole('button', { name: 'Watching live' })).toBeVisible();
+  await expect(distance).toContainText('0.03 km');
+
+  await page.getByRole('button', { name: 'Pause playback', exact: true }).click();
+  await slider.focus(); await slider.press('Home');
+  await expect(sourceFrame).toContainText(/#0$/);
+  await expect(seekTime).toContainText('00:00 / 00:09');
+  await expect(distance).toContainText('0.00 km'); // statistics follow the moment shown, not the live edge
+  await slider.press('ArrowRight');
+  await expect(sourceFrame).toContainText(/#150$/);
+  await expect(seekTime).toContainText('00:05');
+  await expect(slider).toHaveAttribute('aria-valuetext', /00:05, 5 s behind live/);
+  await page.getByRole('button', { name: 'Back 10 seconds' }).click();
+  await expect(sourceFrame).toContainText(/#0$/);
+  await page.getByRole('button', { name: 'Forward 5 seconds' }).click();
+  await page.getByRole('button', { name: 'Forward 5 seconds' }).click();
+  await expect(sourceFrame).toContainText(/#299$/);
+  await page.getByRole('button', { name: 'Back 5 seconds' }).click();
+  await expect(sourceFrame).toContainText(/#148$/);
+  await page.screenshot({ path: testInfo.outputPath('live-seek-paused.png'), fullPage: true });
+
+  // Playing behind live keeps source speed; Go live jumps straight to the newest frame.
+  await page.getByRole('button', { name: 'Resume playback', exact: true }).click();
+  await expect(page.getByText('Replaying received history')).toBeVisible();
+  await page.getByRole('button', { name: 'Go live' }).click();
+  await expect(sourceFrame).toContainText(/#299$/);
+  await expect(page.getByRole('button', { name: 'Watching live' })).toBeVisible();
+
+  // History keeps growing while watching; seeking still reaches the very first frame.
+  nextBatch = true;
+  await expect(sourceFrame).toContainText(/#329$/, { timeout: 10000 });
+  await slider.fill('0');
+  await expect(slider).toHaveAttribute('aria-valuetext', /00:00, 10 s behind live/);
+  await expect(page.getByRole('button', { name: 'Go live' })).toBeVisible();
+  await page.getByRole('button', { name: 'Stop receiving' }).click();
+  // After reception stops the received match remains seekable like a recorded video.
+  await page.getByRole('button', { name: 'Go to latest frame' }).click();
+  await expect(sourceFrame).toContainText(/#329$/);
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('live-seek-mobile.png'), fullPage: true });
+  expect(errors).toEqual([]);
 });

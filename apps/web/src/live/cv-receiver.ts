@@ -8,7 +8,10 @@ export function cvReadUrl(id: string): string {
   return `${CV_API_BASE}/api/cv/sessions/${id}/frames?limit=300`;
 }
 export interface CvViewUpdate {
+  /** Frames that reached the live edge during this playback step, in order (not the whole history). */
   data?: TrackingData;
+  /** One marker per `data` frame: 1 when known missing history precedes that frame. */
+  gapBefore?: Uint8Array;
   workloads?: PlayerWorkload[];
   playedFrames: number; bufferedFrames: number; bufferedSeconds: number;
   processedFrames: number; missingFrames: number; receivedFrames: number;
@@ -21,7 +24,6 @@ const invalid = (): never => { throw new Error('The API returned invalid or inco
 /** Receipt and playback are independent: only played frames contribute workload. */
 export class CvReceiver {
   private readonly workload = new WorkloadAccumulator();
-  private recent: ParsedFrame[] = [];
   private received = 0; private processed = 0; private missing = 0;
   private lastFrame = -1; private lastTime = -Infinity;
   private clockComplete = true;
@@ -82,22 +84,23 @@ export class CvReceiver {
   advance(nowMs: number): CvViewUpdate {
     if (!Number.isFinite(nowMs)) throw new Error('Invalid playback time.');
     if (this.queue.length && this.due === null) this.due = nowMs;
-    let changed = false;
+    const playedNow: ParsedFrame[] = []; const gaps: number[] = [];
     while (this.queue.length && this.due !== null && this.due <= nowMs + 0.001) {
       const item = this.queue.shift()!;
-      if (item.gap) { this.workload.breakContinuity(); this.recent = []; }
+      if (item.gap) this.workload.breakContinuity();
       this.clockComplete &&= item.clock;
-      this.workload.add(item.frame); this.recent.push(item.frame); this.played++; changed = true;
-      this.recent = this.recent.slice(-90);
+      this.workload.add(item.frame); playedNow.push(item.frame); gaps.push(item.gap ? 1 : 0); this.played++;
       const next = this.queue[0];
       // Missing history / long source stoppages are not invented movement or minutes of blank playback.
       const delta = next ? next.frame.videoTimeMs - item.frame.videoTimeMs : 0;
       this.due = next ? this.due + (next.gap || delta > 1000 ? 0 : delta) : null;
     }
     const update = this.snapshot();
-    if (changed) {
-      update.data = packFrames(this.recent, { malformedLines: 0, blankLines: 0, overflowPlayers: 0 }, []);
-      const sourceTime = this.recent.at(-1)!.videoTimeMs;
+    if (playedNow.length) {
+      // Only the newly played frames are sent; the viewer keeps the full history for seeking.
+      update.data = packFrames(playedNow, { malformedLines: 0, blankLines: 0, overflowPlayers: 0 }, []);
+      update.gapBefore = Uint8Array.from(gaps);
+      const sourceTime = playedNow.at(-1)!.videoTimeMs;
       // Send growing analytics timelines once per source second, not with every pitch frame.
       if (sourceTime - this.lastStatsTime >= 1000 || !this.queue.length) {
         update.workloads = this.workload.finish(); this.lastStatsTime = sourceTime;
