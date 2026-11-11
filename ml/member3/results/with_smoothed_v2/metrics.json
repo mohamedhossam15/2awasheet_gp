@@ -1,0 +1,442 @@
+{
+ "n_matches": 64,
+ "n_cl_events": 2956,
+ "n_moments": 252248,
+ "n_candidate_rows": 2010171,
+ "cl_with_candidate": 2626,
+ "coverage": 0.8883626522327469,
+ "folds": [
+  {
+   "fold": 0,
+   "test_matches": 13,
+   "threshold": 0.2129554140641806,
+   "inner_f1": 0.3697916666666667
+  },
+  {
+   "fold": 1,
+   "test_matches": 13,
+   "threshold": 0.2087756915017612,
+   "inner_f1": 0.3724288840262582
+  },
+  {
+   "fold": 2,
+   "test_matches": 13,
+   "threshold": 0.18273881791699398,
+   "inner_f1": 0.3720634920634921
+  },
+  {
+   "fold": 3,
+   "test_matches": 13,
+   "threshold": 0.22764016815456928,
+   "inner_f1": 0.3840943849683199
+  },
+  {
+   "fold": 4,
+   "test_matches": 12,
+   "threshold": 0.26669737364887913,
+   "inner_f1": 0.3703703703703704
+  }
+ ],
+ "ranker": {
+  "cl_moments": {
+   "moments": 2626,
+   "clearer_ranker_top1": 0.7121096725057121,
+   "clearer_ranker_top2": 0.8293983244478293,
+   "clearing_team_acc": 0.9805788271134805,
+   "touch_ranker_top1": 0.6260472201066261,
+   "nearest_top1": 0.26732673267326734,
+   "nearest_top2": 0.48095963442498096,
+   "name": "CL moments"
+  },
+  "all_event_moments": {
+   "moments": 108177,
+   "clearer_ranker_top1": 0.5770542721650628,
+   "clearer_ranker_top2": 0.597945958937667,
+   "clearing_team_acc": 0.5922330994573708,
+   "touch_ranker_top1": 0.9729794688334858,
+   "nearest_top1": 0.7087735840335746,
+   "nearest_top2": 0.8443939099808647,
+   "name": "all moments with a touch event"
+  },
+  "PA": {
+   "moments": 55664,
+   "clearer_ranker_top1": 0.6322039379131934,
+   "clearer_ranker_top2": 0.6420487208968094,
+   "clearing_team_acc": 0.6365873814314458,
+   "touch_ranker_top1": 0.9914307272204657,
+   "nearest_top1": 0.7017102615694165,
+   "nearest_top2": 0.8446392641563668,
+   "name": "PA"
+  },
+  "CR": {
+   "moments": 1905,
+   "clearer_ranker_top1": 0.12020997375328084,
+   "clearer_ranker_top2": 0.14750656167979004,
+   "clearing_team_acc": 0.12388451443569554,
+   "touch_ranker_top1": 0.9721784776902888,
+   "nearest_top1": 0.43202099737532806,
+   "nearest_top2": 0.7312335958005249,
+   "name": "CR"
+  },
+  "SH": {
+   "moments": 1313,
+   "clearer_ranker_top1": 0.04341203351104341,
+   "clearer_ranker_top2": 0.04341203351104341,
+   "clearing_team_acc": 0.044173648134044174,
+   "touch_ranker_top1": 0.9817212490479817,
+   "nearest_top1": 0.25285605483625284,
+   "nearest_top2": 0.48667174409748665,
+   "name": "SH"
+  },
+  "CH": {
+   "moments": 6537,
+   "clearer_ranker_top1": 0.41930549181581767,
+   "clearer_ranker_top2": 0.43720361021875476,
+   "clearing_team_acc": 0.44393452654122684,
+   "touch_ranker_top1": 0.951506807404008,
+   "nearest_top1": 0.42465962979960226,
+   "nearest_top2": 0.6822701545051246,
+   "name": "CH"
+  },
+  "IT": {
+   "moments": 36928,
+   "clearer_ranker_top1": 0.5603607019064125,
+   "clearer_ranker_top2": 0.5888485701906413,
+   "clearing_team_acc": 0.566480719237435,
+   "touch_ranker_top1": 0.9959651213171578,
+   "nearest_top1": 0.8544464904679376,
+   "nearest_top2": 0.9273180242634316,
+   "name": "IT"
+  }
+ },
+ "detection": {
+  "hit_definition": "predicted moment matched to a CL event AND top-1 player == clearer",
+  "predicted_positive_moments": 2820,
+  "true_positives": 1085,
+  "precision": 0.38475177304964536,
+  "recall": 0.36705006765899867,
+  "f1": 0.3756925207756233,
+  "max_reachable_recall": 0.6326116373477673,
+  "moment_only": {
+   "true_positives": 1518,
+   "precision": 0.5382978723404256,
+   "recall": 0.513531799729364,
+   "f1": 0.525623268698061
+  },
+  "accuracy": 0.9874375440457998,
+  "always_no_accuracy": 0.9882966845885232,
+  "precision_at_recall_50": 0.22516758074344911,
+  "precision_at_recall_80": null,
+  "moment_only_precision_at_recall_50": 0.5539730134932533,
+  "moment_only_precision_at_recall_80": 0.16447597190347032,
+  "pooled_best_f1_threshold_optimistic": {
+   "threshold": 0.20217047025990184,
+   "f1": 0.37962648556876055
+  },
+  "pr_curve": [
+   {
+    "recall": 0.05006765899864682,
+    "precision": 0.5967741935483871,
+    "threshold": 0.9018522096458429
+   },
+   {
+    "recall": 0.07442489851150202,
+    "precision": 0.5759162303664922,
+    "threshold": 0.8583540424943639
+   },
+   {
+    "recall": 0.09878213802435724,
+    "precision": 0.5748031496062992,
+    "threshold": 0.8186898248294241
+   },
+   {
+    "recall": 0.12313937753721245,
+    "precision": 0.5723270440251572,
+    "threshold": 0.7856970798343615
+   },
+   {
+    "recall": 0.14715832205683355,
+    "precision": 0.5678851174934726,
+    "threshold": 0.7453953186976587
+   },
+   {
+    "recall": 0.17151556156968878,
+    "precision": 0.5428265524625268,
+    "threshold": 0.6942131883593124
+   },
+   {
+    "recall": 0.19587280108254398,
+    "precision": 0.5457115928369463,
+    "threshold": 0.6570980419980296
+   },
+   {
+    "recall": 0.2202300405953992,
+    "precision": 0.5318627450980392,
+    "threshold": 0.6063368654072767
+   },
+   {
+    "recall": 0.2442489851150203,
+    "precision": 0.5024356297842728,
+    "threshold": 0.5298862245459772
+   },
+   {
+    "recall": 0.26860622462787553,
+    "precision": 0.4809206541490006,
+    "threshold": 0.46256475179606116
+   },
+   {
+    "recall": 0.2929634641407307,
+    "precision": 0.45941644562334216,
+    "threshold": 0.40335482313695287
+   },
+   {
+    "recall": 0.31732070365358594,
+    "precision": 0.44328922495274103,
+    "threshold": 0.334557921572427
+   },
+   {
+    "recall": 0.34133964817320706,
+    "precision": 0.4172870140612076,
+    "threshold": 0.2725965217407257
+   },
+   {
+    "recall": 0.36569688768606223,
+    "precision": 0.3870390261367705,
+    "threshold": 0.2203893879545159
+   },
+   {
+    "recall": 0.39005412719891747,
+    "precision": 0.3631496062992126,
+    "threshold": 0.17770681968687543
+   },
+   {
+    "recall": 0.41441136671177264,
+    "precision": 0.33342406096897115,
+    "threshold": 0.14165652948771823
+   },
+   {
+    "recall": 0.43843031123139375,
+    "precision": 0.3010452961672474,
+    "threshold": 0.11113424141626133
+   },
+   {
+    "recall": 0.462787550744249,
+    "precision": 0.2790128492759535,
+    "threshold": 0.08943500034309239
+   },
+   {
+    "recall": 0.4871447902571042,
+    "precision": 0.24398508980006778,
+    "threshold": 0.06584246068301862
+   },
+   {
+    "recall": 0.5115020297699594,
+    "precision": 0.21152770005595972,
+    "threshold": 0.048599652424894044
+   },
+   {
+    "recall": 0.5355209742895806,
+    "precision": 0.17911292147544694,
+    "threshold": 0.034983884217603275
+   },
+   {
+    "recall": 0.5598782138024357,
+    "precision": 0.142709321376218,
+    "threshold": 0.022410804080088303
+   },
+   {
+    "recall": 0.5842354533152909,
+    "precision": 0.0993385102099511,
+    "threshold": 0.01169388070821944
+   },
+   {
+    "recall": 0.6085926928281461,
+    "precision": 0.05732402893286174,
+    "threshold": 0.00462361528745403
+   },
+   {
+    "recall": 0.6326116373477673,
+    "precision": 0.013631824113020214,
+    "threshold": 0.0003191882345034254
+   }
+  ]
+ },
+ "clearer": {
+  "detected_cl_moments": 1518,
+  "top1_accuracy_on_detected": 0.7147562582345192,
+  "top1_accuracy_all_cl_moments": 0.7121096725057121,
+  "top2_accuracy_all_cl_moments": 0.8293983244478293,
+  "nearest_player_baseline_all_cl_moments": 0.26732673267326734
+ },
+ "false_alarms": {
+  "nothing (no event matched)": 549,
+  "CL, wrong player": 433,
+  "PA": 365,
+  "RE": 190,
+  "CH": 122,
+  "SH": 38,
+  "TC": 13,
+  "CR": 13,
+  "IT": 12
+ },
+ "cl_events_breakdown": {
+  "hit": 1085,
+  "detector score below threshold": 785,
+  "ranker picked another player": 756,
+  "no candidate (coverage)": 330
+ },
+ "recall_by_outcome": {
+  "B": 0.1469,
+  "D": 0.3333,
+  "O": 0.3017,
+  "P": 0.4189,
+  "S": 0.3131
+ },
+ "recall_by_body": {
+  "HE": 0.3607,
+  "L": 0.3831,
+  "R": 0.3754,
+  "other": 0.3036
+ },
+ "outcome": {
+  "out": {
+   "n_true_clearances_scored": 2626,
+   "accuracy": 0.8777608530083778,
+   "balanced_accuracy": 0.45400670405329857,
+   "macro_f1": 0.481420564493025,
+   "per_class_recall": {
+    "P": 0.9591474245115453,
+    "O": 0.8741450068399452,
+    "B": 0.3063063063063063,
+    "S": 0.13043478260869565,
+    "other": 0.0
+   },
+   "class_counts": {
+    "P": 1689,
+    "O": 731,
+    "B": 111,
+    "S": 92,
+    "other": 3
+   },
+   "majority_baseline_accuracy": 0.6431835491241432,
+   "accuracy_over_all_2956_uncovered_as_wrong": 0.7797699594046008,
+   "accuracy_on_detected_hits": 0.9050691244239631,
+   "confusion_rows_true_cols_pred": {
+    "labels": [
+     "P",
+     "O",
+     "B",
+     "S",
+     "other"
+    ],
+    "matrix": [
+     [
+      1620,
+      53,
+      13,
+      3,
+      0
+     ],
+     [
+      78,
+      639,
+      6,
+      8,
+      0
+     ],
+     [
+      49,
+      28,
+      34,
+      0,
+      0
+     ],
+     [
+      32,
+      48,
+      0,
+      12,
+      0
+     ],
+     [
+      2,
+      0,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "out_bal": {
+   "n_true_clearances_scored": 2626,
+   "accuracy": 0.8773800456968773,
+   "balanced_accuracy": 0.4941483555478382,
+   "macro_f1": 0.5136690667001024,
+   "per_class_recall": {
+    "P": 0.9431616341030196,
+    "O": 0.8796169630642955,
+    "B": 0.44144144144144143,
+    "S": 0.20652173913043478,
+    "other": 0.0
+   },
+   "class_counts": {
+    "P": 1689,
+    "O": 731,
+    "B": 111,
+    "S": 92,
+    "other": 3
+   },
+   "majority_baseline_accuracy": 0.6431835491241432,
+   "accuracy_over_all_2956_uncovered_as_wrong": 0.7794316644113667,
+   "accuracy_on_detected_hits": 0.9004608294930876,
+   "confusion_rows_true_cols_pred": {
+    "labels": [
+     "P",
+     "O",
+     "B",
+     "S",
+     "other"
+    ],
+    "matrix": [
+     [
+      1593,
+      61,
+      21,
+      14,
+      0
+     ],
+     [
+      63,
+      643,
+      10,
+      15,
+      0
+     ],
+     [
+      37,
+      25,
+      49,
+      0,
+      0
+     ],
+     [
+      22,
+      51,
+      0,
+      19,
+      0
+     ],
+     [
+      2,
+      0,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "runtime_min": 17.706690720717113
+}
