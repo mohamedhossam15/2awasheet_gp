@@ -1,0 +1,21 @@
+{
+ "n_cl": 2956,
+ "covered": 2629,
+ "coverage": 0.8893775372124493,
+ "rows": 2010171,
+ "moments": 252248,
+ "params": {
+  "ball": "raw",
+  "max_gap": 1.5,
+  "smooth": 5,
+  "win": 6,
+  "dv_min": 2.5,
+  "nms": 6,
+  "radius": 15.0,
+  "near_win": 15,
+  "use_z": true,
+  "top_k": 99,
+  "lag": 0,
+  "t_from_players": true
+ }
+}

@@ -275,7 +275,9 @@ export function PitchCanvas(props: PitchCanvasProps) {
             context.fill();
           }
           if (actor) {
-            context.strokeStyle = current.eventOverlay.type === 'SH' ? '#fbbf24' : '#ffffff';
+            // SH shooter amber, CL clearer cyan (Member 3 clearance model), others white
+            const ringColor: Record<string, string> = { SH: '#fbbf24', CL: '#22d3ee' };
+            context.strokeStyle = ringColor[current.eventOverlay.type] ?? '#ffffff';
             context.lineWidth = 3;
             context.beginPath();
             context.arc(actor.x, actor.y, 20, 0, Math.PI * 2);

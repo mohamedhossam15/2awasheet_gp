@@ -1,0 +1,436 @@
+{
+ "n_matches": 64,
+ "n_cl_events": 2956,
+ "n_moments": 252248,
+ "n_candidate_rows": 2010171,
+ "cl_with_candidate": 2626,
+ "coverage": 0.8883626522327469,
+ "folds": [
+  {
+   "fold": 0,
+   "test_matches": 13,
+   "threshold": 0.18901265467044978,
+   "inner_f1": 0.21651538631835288
+  },
+  {
+   "fold": 1,
+   "test_matches": 13,
+   "threshold": 0.14225110130272556,
+   "inner_f1": 0.20704671417260492
+  },
+  {
+   "fold": 2,
+   "test_matches": 13,
+   "threshold": 0.16486116380660162,
+   "inner_f1": 0.20889830508474574
+  },
+  {
+   "fold": 3,
+   "test_matches": 13,
+   "threshold": 0.1774607054010623,
+   "inner_f1": 0.21647751155947878
+  },
+  {
+   "fold": 4,
+   "test_matches": 12,
+   "threshold": 0.17037042582335843,
+   "inner_f1": 0.22019516334323294
+  }
+ ],
+ "ranker": {
+  "cl_moments": {
+   "moments": 2626,
+   "clearer_ranker_top1": 0.5514089870525514,
+   "clearer_ranker_top2": 0.7341964965727342,
+   "touch_ranker_top1": 0.41774562071591775,
+   "nearest_top1": 0.26732673267326734,
+   "nearest_top2": 0.48095963442498096,
+   "name": "CL moments"
+  },
+  "all_event_moments": {
+   "moments": 108177,
+   "clearer_ranker_top1": 0.5473159728962719,
+   "clearer_ranker_top2": 0.6972276916534939,
+   "touch_ranker_top1": 0.8033777974985441,
+   "nearest_top1": 0.7087735840335746,
+   "nearest_top2": 0.8443939099808647,
+   "name": "all moments with a touch event"
+  },
+  "PA": {
+   "moments": 55664,
+   "clearer_ranker_top1": 0.5889623455015809,
+   "clearer_ranker_top2": 0.7413768324231101,
+   "touch_ranker_top1": 0.8201171313595861,
+   "nearest_top1": 0.7017102615694165,
+   "nearest_top2": 0.8446392641563668,
+   "name": "PA"
+  },
+  "CR": {
+   "moments": 1905,
+   "clearer_ranker_top1": 0.07979002624671916,
+   "clearer_ranker_top2": 0.13648293963254593,
+   "touch_ranker_top1": 0.8125984251968504,
+   "nearest_top1": 0.43202099737532806,
+   "nearest_top2": 0.7312335958005249,
+   "name": "CR"
+  },
+  "SH": {
+   "moments": 1313,
+   "clearer_ranker_top1": 0.010662604722010662,
+   "clearer_ranker_top2": 0.02361005331302361,
+   "touch_ranker_top1": 0.6717440974866717,
+   "nearest_top1": 0.25285605483625284,
+   "nearest_top2": 0.48667174409748665,
+   "name": "SH"
+  },
+  "CH": {
+   "moments": 6537,
+   "clearer_ranker_top1": 0.30793942175309774,
+   "clearer_ranker_top2": 0.49227474376625363,
+   "touch_ranker_top1": 0.5566773749426343,
+   "nearest_top1": 0.42465962979960226,
+   "nearest_top2": 0.6822701545051246,
+   "name": "CH"
+  },
+  "IT": {
+   "moments": 36928,
+   "clearer_ranker_top1": 0.5809683708838822,
+   "clearer_ranker_top2": 0.7247075389948007,
+   "touch_ranker_top1": 0.8815262131715771,
+   "nearest_top1": 0.8544464904679376,
+   "nearest_top2": 0.9273180242634316,
+   "name": "IT"
+  }
+ },
+ "detection": {
+  "hit_definition": "predicted moment matched to a CL event AND top-1 player == clearer",
+  "predicted_positive_moments": 3047,
+  "true_positives": 661,
+  "precision": 0.2169346898588776,
+  "recall": 0.2236129905277402,
+  "f1": 0.2202232217224721,
+  "max_reachable_recall": 0.489851150202977,
+  "moment_only": {
+   "true_positives": 1228,
+   "precision": 0.40301936330817195,
+   "recall": 0.41542625169147496,
+   "f1": 0.4091287689488589
+  },
+  "accuracy": 0.9837119622453262,
+  "always_no_accuracy": 0.9882966845885232,
+  "precision_at_recall_50": null,
+  "precision_at_recall_80": null,
+  "moment_only_precision_at_recall_50": 0.3156770610850064,
+  "moment_only_precision_at_recall_80": 0.08112929230558129,
+  "pooled_best_f1_threshold_optimistic": {
+   "threshold": 0.19162617692894965,
+   "f1": 0.22527763088313063
+  },
+  "pr_curve": [
+   {
+    "recall": 0.05006765899864682,
+    "precision": 0.39892183288409705,
+    "threshold": 0.7792094107198054
+   },
+   {
+    "recall": 0.06833558863328823,
+    "precision": 0.37407407407407406,
+    "threshold": 0.689582063970624
+   },
+   {
+    "recall": 0.08694181326116374,
+    "precision": 0.3594405594405594,
+    "threshold": 0.606178855511149
+   },
+   {
+    "recall": 0.10520974289580515,
+    "precision": 0.332620320855615,
+    "threshold": 0.5150945416330449
+   },
+   {
+    "recall": 0.12347767253044654,
+    "precision": 0.3098471986417657,
+    "threshold": 0.4403079522641756
+   },
+   {
+    "recall": 0.14174560216508797,
+    "precision": 0.2954866008462623,
+    "threshold": 0.37139039830269743
+   },
+   {
+    "recall": 0.16001353179972935,
+    "precision": 0.2790560471976401,
+    "threshold": 0.3136494171706044
+   },
+   {
+    "recall": 0.17861975642760486,
+    "precision": 0.26693629929221435,
+    "threshold": 0.27149042986996325
+   },
+   {
+    "recall": 0.19688768606224627,
+    "precision": 0.2475542322415993,
+    "threshold": 0.2270595756243252
+   },
+   {
+    "recall": 0.21515561569688768,
+    "precision": 0.23494643516808275,
+    "threshold": 0.19314784734096804
+   },
+   {
+    "recall": 0.2334235453315291,
+    "precision": 0.2119815668202765,
+    "threshold": 0.1547307644654441
+   },
+   {
+    "recall": 0.2516914749661705,
+    "precision": 0.1918514698298092,
+    "threshold": 0.1261467821620466
+   },
+   {
+    "recall": 0.2699594046008119,
+    "precision": 0.17389409457398125,
+    "threshold": 0.10288712035331728
+   },
+   {
+    "recall": 0.2885656292286874,
+    "precision": 0.15164444444444444,
+    "threshold": 0.08134356711199328
+   },
+   {
+    "recall": 0.3068335588633288,
+    "precision": 0.1368436934218467,
+    "threshold": 0.06576354052933388
+   },
+   {
+    "recall": 0.3251014884979702,
+    "precision": 0.11772632610559843,
+    "threshold": 0.0507179785164397
+   },
+   {
+    "recall": 0.3433694181326116,
+    "precision": 0.10408121410992617,
+    "threshold": 0.04036752871205999
+   },
+   {
+    "recall": 0.36163734776725304,
+    "precision": 0.0915945505954931,
+    "threshold": 0.03192538566817912
+   },
+   {
+    "recall": 0.37990527740189445,
+    "precision": 0.08079136690647482,
+    "threshold": 0.02497831631564805
+   },
+   {
+    "recall": 0.39851150202977,
+    "precision": 0.06918830024668154,
+    "threshold": 0.01865839655617392
+   },
+   {
+    "recall": 0.4167794316644114,
+    "precision": 0.05814337628014536,
+    "threshold": 0.013631536061774498
+   },
+   {
+    "recall": 0.43504736129905275,
+    "precision": 0.04529604452115107,
+    "threshold": 0.00878314636554538
+   },
+   {
+    "recall": 0.45331529093369416,
+    "precision": 0.032112730061349695,
+    "threshold": 0.004844121133376154
+   },
+   {
+    "recall": 0.47158322056833557,
+    "precision": 0.02192099635174236,
+    "threshold": 0.0024993729167448017
+   },
+   {
+    "recall": 0.489851150202977,
+    "precision": 0.006413464732587753,
+    "threshold": 0.00023516125778900326
+   }
+  ]
+ },
+ "clearer": {
+  "detected_cl_moments": 1228,
+  "top1_accuracy_on_detected": 0.5382736156351792,
+  "top1_accuracy_all_cl_moments": 0.5514089870525514,
+  "top2_accuracy_all_cl_moments": 0.7341964965727342,
+  "nearest_player_baseline_all_cl_moments": 0.26732673267326734
+ },
+ "false_alarms": {
+  "nothing (no event matched)": 925,
+  "CL, wrong player": 567,
+  "PA": 469,
+  "CH": 138,
+  "RE": 134,
+  "SH": 60,
+  "IT": 48,
+  "CR": 27,
+  "TC": 17,
+  "BC": 1
+ },
+ "cl_events_breakdown": {
+  "ranker picked another player": 1178,
+  "detector score below threshold": 787,
+  "hit": 661,
+  "no candidate (coverage)": 330
+ },
+ "recall_by_outcome": {
+  "B": 0.0839,
+  "D": 0.0,
+  "O": 0.2023,
+  "P": 0.2453,
+  "S": 0.2222
+ },
+ "recall_by_body": {
+  "HE": 0.2075,
+  "L": 0.2695,
+  "R": 0.2331,
+  "other": 0.1131
+ },
+ "outcome": {
+  "out": {
+   "n_true_clearances_scored": 2626,
+   "accuracy": 0.8248286367098249,
+   "balanced_accuracy": 0.3468847936413475,
+   "macro_f1": 0.34357678348866544,
+   "per_class_recall": {
+    "P": 0.9550029603315572,
+    "O": 0.7523939808481532,
+    "B": 0.02702702702702703,
+    "S": 0.0,
+    "other": 0.0
+   },
+   "class_counts": {
+    "P": 1689,
+    "O": 731,
+    "B": 111,
+    "S": 92,
+    "other": 3
+   },
+   "majority_baseline_accuracy": 0.6431835491241432,
+   "accuracy_over_all_2956_uncovered_as_wrong": 0.7327469553450608,
+   "accuracy_on_detected_hits": 0.8714069591527988,
+   "confusion_rows_true_cols_pred": {
+    "labels": [
+     "P",
+     "O",
+     "B",
+     "S",
+     "other"
+    ],
+    "matrix": [
+     [
+      1613,
+      65,
+      9,
+      2,
+      0
+     ],
+     [
+      175,
+      550,
+      6,
+      0,
+      0
+     ],
+     [
+      73,
+      35,
+      3,
+      0,
+      0
+     ],
+     [
+      60,
+      32,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "out_bal": {
+   "n_true_clearances_scored": 2626,
+   "accuracy": 0.8221629855293222,
+   "balanced_accuracy": 0.37141575403938254,
+   "macro_f1": 0.3775226925141141,
+   "per_class_recall": {
+    "P": 0.931320307874482,
+    "O": 0.7797537619699042,
+    "B": 0.13513513513513514,
+    "S": 0.010869565217391304,
+    "other": 0.0
+   },
+   "class_counts": {
+    "P": 1689,
+    "O": 731,
+    "B": 111,
+    "S": 92,
+    "other": 3
+   },
+   "majority_baseline_accuracy": 0.6431835491241432,
+   "accuracy_over_all_2956_uncovered_as_wrong": 0.7303788903924222,
+   "accuracy_on_detected_hits": 0.8729198184568835,
+   "confusion_rows_true_cols_pred": {
+    "labels": [
+     "P",
+     "O",
+     "B",
+     "S",
+     "other"
+    ],
+    "matrix": [
+     [
+      1573,
+      95,
+      16,
+      4,
+      1
+     ],
+     [
+      151,
+      570,
+      9,
+      1,
+      0
+     ],
+     [
+      60,
+      34,
+      15,
+      2,
+      0
+     ],
+     [
+      59,
+      31,
+      1,
+      1,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "runtime_min": 13.165662662188213
+}

@@ -1,0 +1,7 @@
+# local data, caches and trained models are not committed
+data/
+cache/
+clearance_results/
+*.joblib
+*.csv.gz
+*_member3_clearances.json

@@ -25,6 +25,22 @@ describe('parseEventDataset', () => {
     expect(result.playerStats[0]?.completedPasses).toBe(1);
   });
 
+  it('keeps the clearance outcome and counts clearances for the clearer', () => {
+    const source = JSON.stringify([{
+      gameId: 3816,
+      eventTime: 250.5,
+      gameEvents: { gameEventType: 'OTB', period: 1, homeTeam: true, playerId: 4, playerName: 'Defender' },
+      possessionEvents: { possessionEventType: 'CL', clearerPlayerId: 4, clearerPlayerName: 'Defender', clearanceOutcomeType: 'out of play 91%' },
+      homePlayers: [{ playerId: 4, jerseyNum: 4 }],
+      awayPlayers: []
+    }]);
+    const result = parseEventDataset(source);
+    expect(result.events[0]?.possessionType).toBe('CL');
+    expect(result.events[0]?.outcome).toBe('out of play 91%');
+    expect(result.events[0]?.actorPlayerId).toBe('4');
+    expect(result.playerStats[0]?.clearances).toBe(1);
+  });
+
   it('rejects non-array event files', () => {
     expect(() => parseEventDataset('{}')).toThrow('JSON array');
   });

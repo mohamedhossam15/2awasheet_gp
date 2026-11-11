@@ -1,7 +1,7 @@
 import type { MatchEvent } from '@replay/shared';
 import { useState } from 'react';
 
-export type EventFilter = 'ALL' | 'PA' | 'SH' | 'CH' | 'CR' | 'FO' | 'SUB';
+export type EventFilter = 'ALL' | 'PA' | 'SH' | 'CH' | 'CR' | 'CL' | 'FO' | 'SUB';
 
 const FILTERS: Array<{ value: EventFilter; label: string }> = [
   { value: 'ALL', label: 'Highlights' },
@@ -9,6 +9,7 @@ const FILTERS: Array<{ value: EventFilter; label: string }> = [
   { value: 'SH', label: 'Shots' },
   { value: 'CH', label: 'Challenges' },
   { value: 'CR', label: 'Crosses' },
+  { value: 'CL', label: 'Clearances' },
   { value: 'FO', label: 'Fouls' },
   { value: 'SUB', label: 'Subs' }
 ];

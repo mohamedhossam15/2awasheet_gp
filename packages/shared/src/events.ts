@@ -188,6 +188,7 @@ export function parseEventDataset(source: string): EventDataset {
       : possessionType === 'SH' ? text(possession.shotOutcomeType)
       : possessionType === 'CR' ? text(possession.crossOutcomeType)
       : possessionType === 'CH' ? text(possession.challengeOutcomeType)
+      : possessionType === 'CL' ? text(possession.clearanceOutcomeType)
       : null;
     const eventId = `${text(record.gameEventId) ?? 'event'}:${text(record.possessionEventId) ?? 'none'}:${eventTime}:${events.length}`;
     if (possessionType === 'SH' && outcome === 'G') {
